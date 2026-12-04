@@ -70,3 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
     img.addEventListener('error', setPlaceholder);
   });
 });
+
+/* ---------- Ano atual no rodapé ---------- */
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();

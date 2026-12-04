@@ -1,0 +1,10 @@
+# Força HTTPS: quem entrar por http:// é redirecionado para https://
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
+
+# Diz ao navegador para usar sempre HTTPS neste domínio (1 ano)
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+</IfModule>
